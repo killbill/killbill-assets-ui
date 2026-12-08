@@ -4,40 +4,40 @@
  */
 
 .btn-primary {
-  background-color: var(--kb-primary) !important;
-  border-color: var(--kb-primary) !important;
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
 }
 
 .text-primary {
-  color: var(--kb-primary) !important;
+  color: var(--color-primary) !important;
 }
 
 .bg-primary {
-  background-color: var(--kb-primary) !important;
+  background-color: var(--color-primary) !important;
 }
 
 .text-black-900 {
-  color: var(--kb-on-surface-primary) !important;
+  color: var(--color-on-surface-primary) !important;
 }
 
 .text-black-700 {
-  color: var(--kb-on-surface-secondary) !important;
+  color: var(--color-on-surface-secondary) !important;
 }
 
 .text-tertiary {
-  color: var(--kb-on-surface-tertiary) !important;
+  color: var(--color-on-surface-tertiary) !important;
 }
 
 .text-quaternary {
-  color: var(--kb-on-surface-quaternary) !important;
+  color: var(--color-on-surface-quaternary) !important;
 }
 
 .fw-500 {
-  font-weight: 500 !important;
+  font-weight: var(--font-weight-medium) !important;
 }
 
 .fw-600 {
-  font-weight: 600 !important;
+  font-weight: var(--font-weight-semibold) !important;
 }
 
 .radius-md {
@@ -45,7 +45,7 @@
 }
 
 .fs-7 {
-  font-size: 0.875rem !important;
+  font-size: var(--font-size-14) !important;
 }
 
 .custom-hover:hover {
@@ -97,7 +97,7 @@
 }
 
 .border-secondary {
-  border-color: var(--kb-outline-primary) !important;
+  border-color: var(--color-outline-primary) !important;
 }
 
 .kaui-button {
@@ -105,30 +105,30 @@
   align-items: center;
   display: flex;
   max-height: max-content;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  color: var(--kb-on-surface-secondary) !important;
-  border: 1px solid var(--kb-outline-secondary) !important;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-20);
+  color: var(--color-on-surface-secondary) !important;
+  border: 1px solid var(--color-outline-secondary) !important;
 }
 
 .kaui-button:hover {
-  background-color: var(--kb-surface-container-lowest) !important;
+  background-color: var(--color-surface-container-lowest) !important;
 }
 
 .kaui-dropdown {
-  background-color: var(--kb-primary) !important;
+  background-color: var(--color-primary) !important;
   padding: 6px 10px;
   align-items: center;
   display: flex;
   max-height: max-content;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  color: var(--kb-on-primary) !important;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-20);
+  color: var(--color-on-primary) !important;
 }
 .kaui-dropdown:hover {
-  background-color: var(--kb-primary) !important;
+  background-color: var(--color-primary) !important;
 }
 
 .kaui-button:focus,
@@ -136,4 +136,51 @@
   outline: none !important;
   box-shadow: none !important;
   border-color: inherit !important;
+}
+
+/*
+ * Global typography — same intent as aviate-admin-dev's "force Inter" rules.
+ * Icon-font elements (Font Awesome, Glyphicons) are deliberately not matched,
+ * so there is no universal `*` selector here.
+ */
+html,
+body,
+input,
+textarea,
+select,
+optgroup,
+button {
+  font-family: var(--font-product) !important;
+}
+
+/* Third-party widgets, modals, toasts and overlays use Inter as well */
+.modal,
+.toast,
+.tooltip,
+.popover,
+.dropdown-menu,
+.datepicker,
+.ui-widget,
+.dataTables_wrapper {
+  font-family: var(--font-product) !important;
+}
+
+button {
+  cursor: pointer;
+}
+
+.dashed-line {
+  height: 0;
+  border-top: 1px dashed;
+  border-image: repeating-linear-gradient(to right, transparent, transparent 6px, var(--color-outline-secondary) 6px, var(--color-outline-secondary) 14px) 1;
+  opacity: 1;
+}
+
+/* Applied-change indicator */
+.orville-highlight {
+  background-color: rgba(250, 204, 21, 0.15);
+  transition: background-color 1.5s ease-out;
+}
+.orville-highlight.orville-highlight-fade {
+  background-color: transparent;
 }
