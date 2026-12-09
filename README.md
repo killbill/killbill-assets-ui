@@ -30,33 +30,34 @@ custom properties on `:root`, loaded first in the `assets/common` bundle (see
 `app/assets/stylesheets/assets/common.css`, which requires files explicitly — add new
 stylesheets there, in order, after `tokens`).
 
-Token layers (prefix `--kb-`, mirroring the Figma file "Kill Bill | Design System 2026"):
+Token layers (names and values identical to `aviate-admin-dev/src/assets/main.css`, the reference design system):
 
-- **Primitives** — raw palette scales: `--kb-neutral-{0..900}`, `--kb-primary-{25..800}`,
-  `--kb-error-*`, `--kb-warning-*`, `--kb-success-*`, `--kb-purple-*`.
+- **Primitives** — raw palette scales: `--color-neutral-{0..900}`, `--color-primary-{25..800}`,
+  `--color-error-*`, `--color-warning-*`, `--color-success-*`, `--color-purple-*`.
 - **Semantic** — alias the primitives; use these in app styles:
-  - actions: `--kb-primary`, `--kb-primary-hover`, `--kb-primary-pressed`, `--kb-on-primary`
-  - surfaces: `--kb-surface-container-lowest`, `--kb-surface-container-low`,
-    `--kb-surface-container`, `--kb-surface-container-high`
-  - text: `--kb-on-surface{-primary,-secondary,-tertiary,-quaternary}`
-  - borders: `--kb-outline{-primary,-secondary,-tertiary}`
-  - status: `--kb-{error,warning,success}` (+ `-hover`, `-pressed`, `--kb-on-{error,warning,success}`)
-  - disabled: `--kb-disable{-primary,-secondary,-tertiary}`
-  - tag containers: `--kb-{neutral,primary,error,warning,success,purple}-container` with matching `--kb-on-*-container`
-- **Typography** — `--kb-font-family-base` (Inter) and composite text-style tokens usable as
-  `font: var(--kb-body-medium);`: `--kb-display-{large,medium,small}`,
-  `--kb-headline-{large,medium,small}`, `--kb-title-{large,medium,small}`,
-  `--kb-body-{large,medium,small}`, `--kb-label-{large-emphasis,large,medium,small}`.
+  - actions: `--color-primary`, `--color-primary-hover`, `--color-primary-pressed`, `--color-on-primary`
+  - surfaces: `--color-surface-container-lowest`, `--color-surface-container-low`,
+    `--color-surface-container`, `--color-surface-container-high`
+  - text: `--color-on-surface{-primary,-secondary,-tertiary,-quaternary}`
+  - borders: `--color-outline{-primary,-secondary,-tertiary}`
+  - status: `--color-{error,warning,success}` (+ `-hover`, `-pressed`, `--color-on-{error,warning,success}`)
+  - disabled: `--color-disable{-primary,-secondary,-tertiary}`
+  - tag containers: `--color-{neutral,primary,error,warning,success,purple}-container` with matching `--color-on-*-container`
+- **Typography** — primitives `--font-product` (Inter), `--font-weight-{regular,medium,semibold}`,
+  `--font-size-{10..56}`, `--line-height-{12..70}`; semantic styles `--text-<role>` with
+  `--text-<role>--line-height` and `--text-<role>--font-weight`, for
+  `<role>` in `display-{large,medium,small}`, `headline-{large,medium,small}`,
+  `title-{large,medium,small}`, `body-{large,medium,small}`,
+  `label-{large-emphasis,large,medium,small}`. Use as `font-size: var(--text-body-medium);
+  line-height: var(--text-body-medium--line-height); font-weight: var(--text-body-medium--font-weight);`.
 - **Bootstrap bridge** — `--bs-primary` … `--bs-dark` are redefined on top of the semantic
   tokens so Bootstrap components follow the design system.
-- **Legacy** — `--kb-legacy-*` values preserve the old KAUI theme used by `element.css` /
-  `datatable.css`. They are not part of the design system; **do not use them in new styles**.
 
 Rules of the road:
 
-- New styles must reference tokens (`color: var(--kb-on-surface-secondary);`), never hex values.
+- New styles must reference tokens (`color: var(--color-on-surface-secondary);`), never hex values.
 - When the Figma design system changes, edit **only** `tokens.css` and cut a new gem version.
-- Keep the two font `@import` lines at the very top of `tokens.css` — it is the first file in
+- Keep the font `@import` line at the very top of `tokens.css` — it is the first file in
   the concatenated bundle, and browsers drop `@import`s that appear after other rules.
 
 ## Contributing

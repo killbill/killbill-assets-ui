@@ -1,5 +1,5 @@
 .search table {
-  font-weight: 400; }
+  font-weight: var(--font-weight-regular); }
   .search table th:first-of-type, .search table td:first-of-type {
     padding-left: 60px; }
     @media (max-width: 768px) {
@@ -10,15 +10,15 @@
   .search table.table-small-padding th:first-of-type, .search table.table-small-padding td:first-of-type {
     padding-left: 20px; }
 .search table.table-colored-rows tr.insert {
-  background-color: var(--kb-legacy-row-insert); }
+  background-color: var(--color-success-container); }
 .search table.table-colored-rows tr.update {
-  background-color: var(--kb-legacy-row-update); }
+  background-color: var(--color-warning-container); }
 .search table.table-colored-rows tr.delete {
-  background-color: var(--kb-legacy-row-delete); }
+  background-color: var(--color-error-container); }
 .search table.table-colored-rows th:first-of-type, .search table.table-colored-rows td:first-of-type {
   padding-left: 20px; }
 .search tr.disabled {
-  background-color: var(--kb-legacy-row-disabled); }
+  background-color: var(--color-surface-container); }
 
 table.dataTable {
   padding: 0; }
@@ -44,24 +44,24 @@ table.dataTable {
 
 table.dataTable thead th,
 table.dataTable thead td {
-  font-size: 12px;
+  font-size: var(--font-size-12);
   border-bottom: 0; }
 
 table.dataTable.no-footer {
-  border-bottom: 1px solid var(--kb-legacy-border-light); }
+  border-bottom: 1px solid var(--color-outline-primary); }
 
 .info-wrapper table.dataTable.no-footer {
   border-bottom: 0; }
 
 #invoice-table tbody tr {
-  border-bottom: 1px solid var(--kb-legacy-border-light); }
+  border-bottom: 1px solid var(--color-outline-primary); }
 
 @media (max-width: 768px) {
   #accounts-table {
     width: 100% !important; } }
 
 table.dataTable.table-condensed thead > tr > th {
-  border-right: 1px solid var(--kb-legacy-border-dark); }
+  border-right: 1px solid var(--color-outline-secondary); }
   table.dataTable.table-condensed thead > tr > th:last-of-type {
     border-right: 0; }
 

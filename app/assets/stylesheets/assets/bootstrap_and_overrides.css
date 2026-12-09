@@ -23,12 +23,12 @@
  * until the Figma defines one.
  */
 :root {
-  --bs-primary: var(--kb-primary);
-  --bs-secondary: var(--kb-neutral-400);
-  --bs-success: var(--kb-success);
-  --bs-danger: var(--kb-error);
-  --bs-warning: var(--kb-warning);
-  --bs-info: var(--kb-primary-400);
-  --bs-light: var(--kb-surface-container);
-  --bs-dark: var(--kb-neutral-800);
+  --bs-primary: var(--color-primary);
+  --bs-secondary: var(--color-neutral-400);
+  --bs-success: var(--color-success);
+  --bs-danger: var(--color-error);
+  --bs-warning: var(--color-warning);
+  --bs-info: var(--color-primary-400);
+  --bs-light: var(--color-surface-container);
+  --bs-dark: var(--color-neutral-800);
 }
